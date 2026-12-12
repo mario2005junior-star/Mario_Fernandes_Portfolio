@@ -26,7 +26,8 @@ const PROYECTOS = {
     categoria: 'Juego de verificación',
     resumen: 'Una web de autocrítica: ¿sabes distinguir una noticia real de una falsa? Juega, mide tu criterio y descubre lo que se te escapa.',
     herramientas: ['Página web interactiva'],
-    imagenes: ['guessnew-1.png', 'guessnew-2.png']
+    imagenes: ['guessnew-1.png', 'guessnew-2.png'],
+    demo: 'guessnew'
   },
   pixelart: {
     titulo: 'PixelArt',
@@ -61,6 +62,8 @@ if (p.demo === 'randomwalk') {
   montarRandomWalk(galeria);
 } else if (p.demo === 'pixelart') {
   montarPixelArt(galeria);
+} else if (p.demo === 'guessnew') {
+  montarJuego(galeria, 'guessnew/index.html', 'Guessnew · ¿Fake news o noticia real?');
 } else {
   p.imagenes.forEach(archivo => {
     const img = document.createElement('img');
@@ -302,4 +305,14 @@ function montarPixelArt(contenedor) {
       escribir(0);
     })
     .catch(() => pre.remove());
+}
+
+// Juego jugable dentro de la página del proyecto (web estática en su propia carpeta)
+function montarJuego(contenedor, ruta, titulo) {
+  const iframe = document.createElement('iframe');
+  iframe.className = 'demo-juego';
+  iframe.src = ruta;
+  iframe.title = titulo;
+  iframe.loading = 'lazy';
+  contenedor.appendChild(iframe);
 }
