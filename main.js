@@ -28,3 +28,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// Muestra las tarjetas de Trabajo con entrada escalonada al entrar en la sección
+document.addEventListener('DOMContentLoaded', () => {
+  const trabajo = document.querySelector('.trabajo');
+  if (!trabajo || !('IntersectionObserver' in window)) {
+    if (trabajo) trabajo.classList.add('visible');
+    return;
+  }
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach(e => {
+      if (e.isIntersecting) {
+        trabajo.classList.add('visible');
+        observador.disconnect();
+      }
+    });
+  }, { threshold: 0.25 });
+  observador.observe(trabajo);
+});
