@@ -268,3 +268,22 @@ body.tema-diario h1 { font-size: clamp(56px, 9vw, 120px); line-height: 1; overfl
 .globos-fondo { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
 body.tema-globos .cabecera-simple, body.tema-globos .proyecto { position: relative; z-index: 1; }
 body.tema-globos .proyecto { text-shadow: 0 0 8px #000, 0 0 3px #000; }
+
+/* Tema "alba" (ALBA): calma de amanecer, azul pálido que se funde en naranja-amarillo */
+@keyframes amanecer {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+body.tema-alba {
+  background: linear-gradient(160deg, #dfeef7 0%, #cfe3ef 35%, #f6e6d2 75%, #fbd9a8 100%);
+  background-size: 200% 200%;
+  animation: amanecer 60s ease-in-out infinite;
+  color: #2c4a6b;
+}
+body.tema-alba h1 { color: #24415f; }
+body.tema-alba .etiqueta { color: #c07a3e; }
+body.tema-alba .resumen, body.tema-alba .herramientas li { color: #2c4a6b; }
+body.tema-alba .cabecera-simple a, body.tema-alba .cabecera-simple .logo { color: #24415f; }
+body.tema-alba .video-real, body.tema-alba .galeria img { box-shadow: 0 10px 30px rgba(44, 74, 107, 0.15); }
+@media (prefers-reduced-motion: reduce) { body.tema-alba { animation: none; } }
