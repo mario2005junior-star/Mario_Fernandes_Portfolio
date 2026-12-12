@@ -43,7 +43,7 @@ const PROYECTOS = {
     titulo: 'Bubblestable',
     anio: '2026',
     categoria: 'Instalación',
-    resumen: 'Descripción pendiente.',
+    resumen: 'Una instalación para sentarte dentro y tocar el plástico. Un espacio relajante para compartir el momento con tus amigos.',
     herramientas: [],
     imagenes: ['bubblestable-1.png'],
     video: 'bubblestable.mp4',
