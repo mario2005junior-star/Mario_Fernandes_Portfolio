@@ -268,3 +268,10 @@ body.tema-diario h1 { font-size: clamp(56px, 9vw, 120px); line-height: 1; overfl
 .globos-fondo { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
 body.tema-globos .cabecera-simple, body.tema-globos .proyecto { position: relative; z-index: 1; }
 body.tema-globos .proyecto { text-shadow: 0 0 8px #000, 0 0 3px #000; }
+
+/* Formulario de contacto */
+.formulario { display: grid; gap: 20px; max-width: 640px; margin-top: 48px; }
+.formulario label { display: grid; gap: 8px; font-size: 20px; }
+.formulario input, .formulario select, .formulario textarea { font: inherit; font-size: 20px; padding: 12px; border: 1px solid currentColor; background: transparent; color: inherit; }
+.formulario button { justify-self: start; font: inherit; font-size: 20px; padding: 12px 28px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+.formulario button:focus-visible, .formulario input:focus-visible, .formulario select:focus-visible, .formulario textarea:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
