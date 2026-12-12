@@ -53,6 +53,7 @@ if (contenedorHero) {
             x: x * celda,
             y: y * celda,
             brillo: nivel,
+            fase: p.random(p.TWO_PI),
             orden: (p.random(0.6) + distancia * 0.4) / 0.7 // 0..1
           });
         }
@@ -71,6 +72,15 @@ if (contenedorHero) {
       if (b < 0.5) return mezclar(oscuro, magenta, b / 0.5);
       return mezclar(magenta, claro, (b - 0.5) / 0.5);
     }
+    // Segunda paleta: negro -> azul -> lima
+    function colorAlt(b) {
+      const oscuro = [5, 5, 30];
+      const azul = [40, 110, 255];
+      const lima = [198, 255, 61];
+      if (b < 0.5) return mezclar(oscuro, azul, b / 0.5);
+      return mezclar(azul, lima, (b - 0.5) / 0.5);
+    }
+
     function mezclar(a, b, t) {
       return a.map((v, i) => v + (b[i] - v) * p.constrain(t, 0, 1));
     }
@@ -86,14 +96,17 @@ if (contenedorHero) {
         k = k * k * (3 - 2 * k); // suavizado
         if (k <= 0) continue;
 
-        const col = colorDe(c.brillo);
+        // Cambio de color continuo: cada celda oscila entre las dos paletas
+        const vaiven = 0.5 + 0.5 * Math.sin(p.millis() * 0.0012 + c.fase);
+        const a = colorDe(c.brillo);
+        const b2 = colorAlt(c.brillo);
+        const col = mezclar(a, b2, vaiven);
         p.fill(col[0], col[1], col[2]);
         const lado = celda * k;
         const margen = (celda - lado) / 2;
         p.rect(c.x + margen, c.y + margen, lado, lado);
       }
 
-      if (t > 1.1) p.noLoop();
     };
 
     p.windowResized = () => {

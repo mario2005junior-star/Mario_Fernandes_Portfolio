@@ -226,3 +226,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Vídeo real del proyecto */
 .video-real { width: 100%; height: auto; display: block; border-radius: 24px; background: #000; margin-top: 40px; }
+
+/* Salida de la portada al pulsar "Explorar el trabajo" */
+.inicio { transition: opacity 0.8s cubic-bezier(0.66, 0, 0.01, 1), transform 0.8s cubic-bezier(0.66, 0, 0.01, 1); }
+.inicio.saliendo { opacity: 0; transform: translateY(-90px); }

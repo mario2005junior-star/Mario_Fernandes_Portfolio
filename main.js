@@ -46,3 +46,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.25 });
   observador.observe(trabajo);
 });
+
+// Al pulsar "Explorar el trabajo": la portada sale hacia arriba y luego baja a Trabajo
+document.addEventListener('DOMContentLoaded', () => {
+  const cta = document.querySelector('.cta');
+  const inicio = document.getElementById('inicio');
+  const trabajo = document.getElementById('trabajo');
+  if (!cta || !inicio || !trabajo) return;
+  cta.addEventListener('click', (e) => {
+    e.preventDefault();
+    inicio.classList.add('saliendo');
+    setTimeout(() => {
+      trabajo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => inicio.classList.remove('saliendo'), 900);
+    }, 650);
+  });
+});
