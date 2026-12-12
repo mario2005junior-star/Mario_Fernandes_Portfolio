@@ -290,7 +290,7 @@ function montarPixelArt(contenedor) {
 
   const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  fetch('pixelart-sketch.js?v=2')
+  fetch('pixelart-sketch.js?v=3')
     .then(r => r.text())
     .then(texto => {
       const lineas = texto.split('\n');
