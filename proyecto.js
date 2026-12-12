@@ -18,8 +18,7 @@ const PROYECTOS = {
     resumen: 'Píxeles que se mueven al azar y forman patrones de color asignados. Con el tiempo, esas combinaciones crean formas y colores distintos.',
     herramientas: ['Processing'],
     imagenes: ['randomwalk-1.jpg'],
-    demo: 'randomwalk',
-    tema: 'walk'
+    demo: 'randomwalk'
   },
   guessnew: {
     titulo: 'Guessnew',
@@ -96,20 +95,16 @@ if (p.herramientas.length === 0) {
 }
 
 
-// Random walk en vivo: fondo a pantalla completa por debajo del texto; el código se escribe en su caja
+// Random walk en vivo: el código del proyecto se escribe línea a línea y el dibujo replica su lógica
 function montarRandomWalk(contenedor) {
-  const fondo = document.createElement('canvas');
-  fondo.className = 'walk-fondo';
-  document.body.prepend(fondo);
-
   const bloque = document.createElement('div');
   bloque.className = 'demo-walk';
-  const pre = document.createElement('pre');
-  pre.className = 'demo-codigo';
-  bloque.appendChild(pre);
+  bloque.innerHTML = '<canvas class="demo-lienzo" role="img" aria-label="Random walk dibujándose"></canvas><pre class="demo-codigo"></pre>';
   contenedor.appendChild(bloque);
 
-  const ctx = fondo.getContext('2d');
+  const lienzo = bloque.querySelector('.demo-lienzo');
+  const pre = bloque.querySelector('.demo-codigo');
+  const ctx = lienzo.getContext('2d');
   const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const CODIGO = `int x, y, i, j, f, r;
@@ -189,23 +184,24 @@ color colorFromPosition(int px, int py) {
 `;
   const lineas = CODIGO.split('\n');
 
-  const FPS_MS = 33;   // ~30 fotogramas por segundo
-  let W = 0, H = 0;
-  const A = { x: 0, y: 0, paso: 3 };   // randomWalk
-  const B = { x: 0, y: 0, paso: 4 };   // randomWalk1
-  const C = { x: 0, y: 0, paso: 5 };   // randomWalk2
+  const LADO = 600;           // size(600, 600) del código original
+  const FPS_MS = 33;          // ~30 fotogramas por segundo
+  let escala = 1;
+  const A = { x: LADO / 2, y: LADO / 2, paso: 3 };   // randomWalk
+  const B = { x: LADO / 2, y: LADO / 2, paso: 4 };   // randomWalk1
+  const C = { x: LADO / 2, y: LADO / 2, paso: 5 };   // randomWalk2
 
   function preparar() {
     const dpr = window.devicePixelRatio || 1;
-    W = window.innerWidth;
-    H = window.innerHeight;
-    fondo.width = W * dpr;
-    fondo.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#0a0a0a';
-    ctx.fillRect(0, 0, W, H);
-    A.x = B.x = C.x = W / 2;
-    A.y = B.y = C.y = H / 2;
+    const tamano = lienzo.clientWidth;
+    lienzo.width = tamano * dpr;
+    lienzo.height = tamano * dpr;
+    escala = tamano / LADO;
+    ctx.setTransform(dpr * escala, 0, 0, dpr * escala, 0, 0);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, LADO, LADO);
+    A.x = B.x = C.x = LADO / 2;
+    A.y = B.y = C.y = LADO / 2;
     ctx.lineWidth = 1;
     ctx.lineCap = 'butt';
   }
@@ -215,7 +211,7 @@ color colorFromPosition(int px, int py) {
   }
 
   function colorDesdePosicion(px, py) {
-    const angulo = Math.atan2(py - H / 2, px - W / 2);
+    const angulo = Math.atan2(py - LADO / 2, px - LADO / 2);
     const t = (angulo + Math.PI) / (2 * Math.PI);
     const c = (k) => Math.round(127 + 127 * Math.sin(2 * Math.PI * t + k));
     return 'rgb(' + c(0) + ',' + c(2) + ',' + c(4) + ')';
@@ -228,8 +224,8 @@ color colorFromPosition(int px, int py) {
     else if (choice === 2) w.y += w.paso;
     else w.y -= w.paso;
     dibujar(w.x, w.y);
-    w.x = Math.min(Math.max(w.x, 1), W - 1);
-    w.y = Math.min(Math.max(w.y, 1), H - 1);
+    w.x = Math.min(Math.max(w.x, 1), LADO - 1);
+    w.y = Math.min(Math.max(w.y, 1), LADO - 1);
   }
 
   function trazo(x, y, color) {
@@ -243,9 +239,9 @@ color colorFromPosition(int px, int py) {
   // Equivale a draw(): una vuelta por fotograma, con el mismo orden de capas
   function fotograma() {
     ctx.strokeStyle = colorAleatorio();
-    caminar(A, (x, y) => trazo(x, y, ctx.strokeStyle));
+    caminar(A, trazo.bind(null));
     ctx.strokeStyle = colorAleatorio();
-    caminar(B, (x, y) => trazo(x, y, ctx.strokeStyle));
+    caminar(B, trazo.bind(null));
     caminar(C, (x, y) => trazo(x, y, colorDesdePosicion(x, y)));
   }
 
@@ -259,23 +255,27 @@ color colorFromPosition(int px, int py) {
     }
   }
 
-  window.addEventListener('resize', preparar);
-
-  preparar();
-  if (reducido) {
-    for (let i = 0; i < 1500; i++) fotograma();
-    pre.textContent = CODIGO;
-    return;
+  function ciclo() {
+    preparar();
+    if (reducido) {
+      // Sin movimiento: se dibuja un trozo fijo y se queda así
+      for (let i = 0; i < 1500; i++) fotograma();
+      pre.textContent = CODIGO;
+      return;
+    }
+    // Paseo infinito: no se reinicia; solo vuelve a empezar al recargar la página
+    escribirLineas(0, () => {
+      const paso = () => {
+        fotograma();
+        setTimeout(paso, FPS_MS);
+      };
+      paso();
+    });
   }
-  // Paseo infinito: no se reinicia; solo vuelve a empezar al recargar la página
-  escribirLineas(0, () => {
-    const paso = () => {
-      fotograma();
-      setTimeout(paso, FPS_MS);
-    };
-    paso();
-  });
+
+  ciclo();
 }
+
 
 // Pixel art en vivo: el sketch corre en un iframe y su código se escribe línea a línea al lado
 function montarPixelArt(contenedor) {
