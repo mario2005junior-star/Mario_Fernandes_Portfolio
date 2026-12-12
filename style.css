@@ -263,3 +263,10 @@ body.tema-diario .herramientas li { color: #333; }
 body.tema-diario .demo-juego { border: 1px solid #1c1c1c; border-radius: 0; background: #fff; }
 body.tema-diario .cabecera-simple { background: #e7e5df; border-bottom: 1px solid #1c1c1c; }
 body.tema-diario h1 { font-size: clamp(56px, 9vw, 120px); line-height: 1; overflow-wrap: anywhere; }
+
+/* Tema "walk" (Random Walk): fondo negro a pantalla completa con el paseo por debajo del texto */
+body.tema-walk { background: #0a0a0a; }
+.walk-fondo { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+body.tema-walk .cabecera-simple, body.tema-walk .proyecto { position: relative; z-index: 1; }
+body.tema-walk .proyecto { text-shadow: 0 0 8px #000, 0 0 3px #000; }
+body.tema-walk .demo-walk { grid-template-columns: 1fr; max-width: 560px; }
