@@ -13,7 +13,7 @@ if (contenedorHero) {
     let inicio = 0;
 
     p.preload = () => {
-      foto = p.loadImage('assets/foto.jpg');
+      foto = p.loadImage('assets/cara.jpg');
     };
 
     p.setup = () => {
