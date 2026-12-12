@@ -198,3 +198,8 @@ a { color: inherit; text-decoration: none; }
 /* Contacto */
 .contacto { padding: 140px 80px; }
 .contacto a { font-size: 56px; font-weight: 700; }
+
+/* Imágenes de proyecto */
+.imagen img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 24px; }
+.galeria { display: flex; flex-direction: column; gap: 40px; margin-bottom: 80px; }
+.galeria img { width: 100%; height: auto; display: block; border-radius: 24px; }
