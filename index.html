@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mario Junior Fernandes Melo · Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <span class="logo">MJF</span>
+    <nav>
+      <a href="#trabajo">Trabajo</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="inicio" id="inicio">
+    <h1 class="nombre" id="nombre">Mario Junior Fernandes Melo</h1>
+    <p class="rol">Estudiante de Elisava · Barcelona</p>
+    <p class="presentacion">Me gusta crear objetos, páginas web y apps con sentido. Pueden vender, pero me interesa que tengan algo más detrás.</p>
+    <a class="cta" href="#trabajo">Explorar el trabajo</a>
+  </section>
+
+  <section class="trabajo" id="trabajo">
+    <h2 class="titulo-seccion">Trabajo seleccionado</h2>
+    <div class="carrusel">
+      <div class="pista">
+        <!-- Se duplican con JS para el bucle -->
+        <article class="tarjeta"><div class="imagen"></div><h3>ALBA</h3><p class="meta">2025 · Diseño</p></article>
+        <article class="tarjeta"><div class="imagen"></div><h3>Random walk</h3><p class="meta">2025 · Interactivo</p></article>
+        <article class="tarjeta"><div class="imagen"></div><h3>Guessnew</h3><p class="meta">Web · Juego</p></article>
+        <article class="tarjeta"><div class="imagen"></div><h3>PixelArt</h3><p class="meta">p5.js · Arte</p></article>
+        <article class="tarjeta"><div class="imagen"></div><h3>Bubblestable</h3><p class="meta">2026 · App</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sobre-mi" id="sobre-mi">
+    <p class="etiqueta">Sobre mí</p>
+    <div class="retrato" id="retrato"></div>
+    <h2 class="statement" id="statement">Me gusta crear objetos,<br>páginas web y apps<br><span>con sentido.</span></h2>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <p class="etiqueta">Contacto</p>
+    <p><a href="mailto:tu@correo.com">tu@correo.com</a></p>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <script src="sketch.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

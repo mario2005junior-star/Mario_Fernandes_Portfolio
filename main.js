@@ -1,0 +1,30 @@
+// Duplica las tarjetas para que el carrusel no tenga pausas
+// y anima las letras del nombre al cargar.
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Carrusel en bucle: duplica la pista para que el desplazamiento sea continuo
+  const pista = document.querySelector('.pista');
+  if (pista) {
+    pista.innerHTML += pista.innerHTML;
+  }
+
+  // 2. Nombre: construcción letra a letra
+  const nombre = document.getElementById('nombre');
+  if (nombre) {
+    const texto = nombre.textContent;
+    nombre.textContent = '';
+    nombre.setAttribute('aria-label', texto);
+    [...texto].forEach((letra, i) => {
+      const span = document.createElement('span');
+      span.textContent = letra === ' ' ? ' ' : letra;
+      span.style.opacity = '0';
+      span.style.transition = 'opacity 0.15s';
+      span.style.transitionDelay = `${i * 0.05}s`;
+      span.setAttribute('aria-hidden', 'true');
+      nombre.appendChild(span);
+    });
+    requestAnimationFrame(() => {
+      nombre.querySelectorAll('span').forEach(s => (s.style.opacity = '1'));
+    });
+  }
+});

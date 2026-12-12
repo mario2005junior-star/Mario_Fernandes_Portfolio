@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Space+Grotesk:wght@400;700&display=swap');
+
+:root {
+  --negro: #000000;
+  --blanco: #ffffff;
+  --lima: #c6ff3d;
+  --gris: #8a8a8a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--negro);
+  color: var(--blanco);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  min-width: 1440px;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.etiqueta, .rol, .meta, nav a, .logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--lima);
+}
+
+/* Cabecera */
+.cabecera {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 80px;
+  z-index: 10;
+}
+.cabecera nav { display: flex; gap: 40px; }
+
+/* Inicio */
+.inicio {
+  height: 100vh;
+  min-height: 1024px;
+  position: relative;
+  padding: 0 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 120px;
+}
+.nombre {
+  font-size: 112px;
+  font-weight: 700;
+  color: var(--lima);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.presentacion {
+  font-size: 24px;
+  max-width: 720px;
+  margin-top: 32px;
+}
+.cta {
+  display: inline-block;
+  margin-top: 40px;
+  background: var(--lima);
+  color: var(--negro);
+  padding: 14px 28px;
+  font-weight: 700;
+}
+
+/* Carrusel */
+.trabajo { padding: 140px 0; overflow: hidden; }
+.titulo-seccion {
+  font-size: 56px;
+  font-weight: 700;
+  padding: 0 80px;
+  margin-bottom: 64px;
+}
+.carrusel { overflow: hidden; }
+.pista {
+  display: flex;
+  gap: 40px;
+  width: max-content;
+  animation: mover 30s linear infinite;
+}
+.carrusel:hover .pista { animation-play-state: running; }
+@keyframes mover {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.tarjeta { width: 504px; flex-shrink: 0; }
+.imagen {
+  width: 504px;
+  height: 742px;
+  background: #1a1a1a;
+  border: 1px solid #222;
+}
+.tarjeta h3 { font-size: 40px; font-weight: 700; margin-top: 16px; }
+.tarjeta .meta { margin-top: 6px; color: var(--gris); }
+
+/* Sobre mí */
+.sobre-mi { padding: 140px 80px; min-height: 1024px; }
+.retrato {
+  width: 520px;
+  height: 520px;
+  margin: 48px 0 56px;
+}
+.statement {
+  font-size: 88px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.statement span { color: var(--lima); }
+
+/* Contacto */
+.contacto { padding: 140px 80px; }
+.contacto a { font-size: 56px; font-weight: 700; }
