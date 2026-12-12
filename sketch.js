@@ -2,14 +2,14 @@
 // La foto se recorta a cuadrado y cada celda toma su color real.
 // Las celdas más claras se destacan en lima y el pulso es suave, en bucle.
 
-const COLS = 48;
+const COLS = 56;
 const LIMA = [198, 255, 61];
 
 let foto;
 let cuadricula;
 
 function preload() {
-  foto = loadImage('assets/foto.jpg');
+  foto = loadImage('assets/trabajo.jpg');
 }
 
 function setup() {
@@ -25,7 +25,9 @@ function setup() {
   const escala = Math.max(COLS / foto.width, COLS / foto.height);
   const dw = foto.width * escala;
   const dh = foto.height * escala;
-  cuadricula.image(foto, (COLS - dw) / 2, (COLS - dh) / 2, dw, dh);
+  // Desplaza el recorte hacia la derecha para encuadrar a la persona
+  const dx = (COLS - dw) * 0.8;
+  cuadricula.image(foto, dx, (COLS - dh) / 2, dw, dh);
   cuadricula.loadPixels();
 }
 
