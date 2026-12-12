@@ -34,7 +34,8 @@ const PROYECTOS = {
     categoria: 'Ilustración · Código',
     resumen: 'Imágenes reales transformadas con repeticiones, superposiciones y saturación de color. Un juego de código para descubrir formas nuevas.',
     herramientas: ['p5.js'],
-    imagenes: ['pixelart-1.png']
+    imagenes: ['pixelart-1.png'],
+    demo: 'pixelart'
   },
   bubblestable: {
     titulo: 'Bubblestable',
@@ -58,6 +59,8 @@ document.getElementById('resumen').textContent = p.resumen;
 const galeria = document.getElementById('galeria');
 if (p.demo === 'randomwalk') {
   montarRandomWalk(galeria);
+} else if (p.demo === 'pixelart') {
+  montarPixelArt(galeria);
 } else {
   p.imagenes.forEach(archivo => {
     const img = document.createElement('img');
@@ -266,4 +269,15 @@ color colorFromPosition(int px, int py) {
   }
 
   ciclo();
+}
+
+
+// Pixel art en vivo: el sketch de p5 corre en un iframe para no interferir con la página
+function montarPixelArt(contenedor) {
+  const iframe = document.createElement('iframe');
+  iframe.className = 'demo-iframe';
+  iframe.src = 'pixelart-demo.html';
+  iframe.title = 'Pixel art en vivo';
+  iframe.loading = 'lazy';
+  contenedor.appendChild(iframe);
 }
