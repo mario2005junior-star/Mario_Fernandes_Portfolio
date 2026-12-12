@@ -41,15 +41,17 @@ function draw() {
       const g = cuadricula.pixels[i + 1];
       const b = cuadricula.pixels[i + 2];
       const brillo = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      // Aclara las sombras para que la persona oscura se lea mejor
+      const luz = (v) => 255 * Math.pow(v / 255, 0.55);
 
       // Pulso suave que se repite en bucle
       const pulso = 0.9 + 0.1 * sin(frameCount * 0.03 + (x + y) * 0.3);
 
       // Solo los reflejos más intensos van en lima; el resto usa el color real
-      if (brillo > 0.92) {
+      if (brillo > 0.97) {
         fill(LIMA[0], LIMA[1], LIMA[2], 255 * pulso);
       } else {
-        fill(r * pulso, g * pulso, b * pulso);
+        fill(luz(r) * pulso, luz(g) * pulso, luz(b) * pulso);
       }
       rect(x * lado, y * lado, lado - 1.5, lado - 1.5);
     }
