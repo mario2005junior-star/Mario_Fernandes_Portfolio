@@ -22,12 +22,11 @@ function setup() {
   // Recorta la foto a cuadrado (tipo "cover") y la reduce a COLS x COLS
   cuadricula = createGraphics(COLS, COLS);
   cuadricula.pixelDensity(1);
-  const escala = Math.max(COLS / foto.width, COLS / foto.height);
-  const dw = foto.width * escala;
-  const dh = foto.height * escala;
-  // Desplaza el recorte hacia la derecha para encuadrar a la persona
-  const dx = (COLS - dw) * 0.8;
-  cuadricula.image(foto, dx, (COLS - dh) / 2, dw, dh);
+  // Recorte cuadrado centrado en la persona (lado derecho de la foto)
+  const lado = Math.min(foto.width, foto.height) * 0.8;
+  const sx = Math.min(Math.max(foto.width * 0.78 - lado / 2, 0), foto.width - lado);
+  const sy = 0;
+  cuadricula.image(foto, 0, 0, COLS, COLS, sx, sy, lado, lado);
   cuadricula.loadPixels();
 }
 
@@ -46,7 +45,8 @@ function draw() {
       // Pulso suave que se repite en bucle
       const pulso = 0.9 + 0.1 * sin(frameCount * 0.03 + (x + y) * 0.3);
 
-      if (brillo > 0.75) {
+      // Solo los reflejos más intensos van en lima; el resto usa el color real
+      if (brillo > 0.92) {
         fill(LIMA[0], LIMA[1], LIMA[2], 255 * pulso);
       } else {
         fill(r * pulso, g * pulso, b * pulso);
