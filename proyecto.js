@@ -42,11 +42,12 @@ const PROYECTOS = {
   bubblestable: {
     titulo: 'Bubblestable',
     anio: '2026',
-    categoria: 'App',
+    categoria: 'Instalación',
     resumen: 'Descripción pendiente.',
     herramientas: [],
     imagenes: ['bubblestable-1.png'],
-    video: 'bubblestable.mp4'
+    video: 'bubblestable.mp4',
+    tema: 'globos'
   }
 };
 
@@ -75,6 +76,8 @@ if (p.demo === 'randomwalk') {
   });
 }
 if (p.imagenes.length === 0) galeria.remove();
+
+if (p.tema === 'globos') montarGlobos();
 
 const bloqueVideo = document.getElementById('video-proyecto');
 if (p.video) {
@@ -317,4 +320,99 @@ function montarJuego(contenedor, ruta, titulo) {
   iframe.title = titulo;
   iframe.loading = 'lazy';
   contenedor.appendChild(iframe);
+}
+
+// Globos de plástico flotando de fondo; se empujan con el ratón
+function montarGlobos() {
+  const fondo = document.createElement('canvas');
+  fondo.className = 'globos-fondo';
+  document.body.prepend(fondo);
+  const ctx = fondo.getContext('2d');
+
+  const PALETA = ['200,255,61', '255,95,162', '79,209,255', '255,210,63', '255,255,255'];
+  let W = 0, H = 0, globos = [];
+  let mx = -1000, my = -1000;
+
+  function crear(enAlgunLugar) {
+    const r = 28 + Math.random() * 40;
+    return {
+      x: Math.random() * W,
+      y: enAlgunLugar ? Math.random() * H : H + r,
+      r,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: -(0.15 + Math.random() * 0.3),
+      c: PALETA[Math.floor(Math.random() * PALETA.length)],
+      fase: Math.random() * Math.PI * 2
+    };
+  }
+
+  function preparar() {
+    const dpr = window.devicePixelRatio || 1;
+    W = window.innerWidth;
+    H = window.innerHeight;
+    fondo.width = W * dpr;
+    fondo.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(40, Math.max(14, Math.round((W * H) / 50000)));
+    globos = Array.from({ length: n }, () => crear(true));
+  }
+
+  function mover(g) {
+    g.fase += 0.01;
+    g.vx += Math.sin(g.fase) * 0.003;
+    // El ratón empuja los globos que tiene cerca
+    const dx = g.x - mx, dy = g.y - my;
+    const d = Math.hypot(dx, dy);
+    const radio = g.r + 70;
+    if (d < radio && d > 0) {
+      const f = (radio - d) / radio;
+      g.vx += (dx / d) * f * 1.2;
+      g.vy += (dy / d) * f * 1.2;
+    }
+    g.vx *= 0.985;
+    g.vy *= 0.985;
+    g.vy -= 0.004; // flotación
+    const v = Math.hypot(g.vx, g.vy);
+    if (v > 4) { g.vx = (g.vx / v) * 4; g.vy = (g.vy / v) * 4; }
+    g.x += g.vx;
+    g.y += g.vy;
+    if (g.x < -g.r) g.x = W + g.r;
+    if (g.x > W + g.r) g.x = -g.r;
+    if (g.y < -g.r) {
+      g.y = H + g.r;
+      g.x = Math.random() * W;
+    }
+  }
+
+  function dibujar(g) {
+    const grad = ctx.createRadialGradient(g.x - g.r * 0.35, g.y - g.r * 0.4, g.r * 0.1, g.x, g.y, g.r);
+    grad.addColorStop(0, 'rgba(255,255,255,0.95)');
+    grad.addColorStop(0.25, 'rgba(' + g.c + ',0.85)');
+    grad.addColorStop(1, 'rgba(' + g.c + ',0.25)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.beginPath();
+    ctx.ellipse(g.x - g.r * 0.4, g.y - g.r * 0.45, g.r * 0.18, g.r * 0.1, -0.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function fotograma() {
+    ctx.clearRect(0, 0, W, H);
+    globos.forEach(g => { mover(g); dibujar(g); });
+    requestAnimationFrame(fotograma);
+  }
+
+  window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  window.addEventListener('mouseleave', () => { mx = -1000; my = -1000; });
+  window.addEventListener('touchmove', e => { mx = e.touches[0].clientX; my = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener('resize', preparar);
+
+  preparar();
+  requestAnimationFrame(fotograma);
 }
