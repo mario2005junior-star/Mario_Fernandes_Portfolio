@@ -1,45 +1,49 @@
-// Retrato en píxeles con p5.js.
-// Sustituye el patrón por tu foto cuando la tengas: carga la imagen con loadImage()
-// y usa su brillo en cada celda en lugar del valor aleatorio.
+// Retrato en píxeles con p5.js, a partir de una foto propia.
+// Cada celda toma el brillo de la foto: las celdas claras se pintan en lima
+// y las oscuras en gris. El pulso es suave y se repite en bucle.
 
 const COLS = 13;
 const LIMA = [198, 255, 61];
 
-let celdas = [];
-let tamano;
+let foto;
+
+function preload() {
+  foto = loadImage('assets/foto.jpg');
+}
 
 function setup() {
   const contenedor = document.getElementById('retrato');
-  tamano = contenedor.clientWidth || 520;
+  const tamano = contenedor.clientWidth || 520;
   const lienzo = createCanvas(tamano, tamano);
   lienzo.parent('retrato');
   noStroke();
-  generarCeldas();
-}
 
-function generarCeldas() {
-  // Semilla fija para que el patrón sea siempre el mismo
-  randomSeed(7);
-  celdas = [];
-  for (let y = 0; y < COLS; y++) {
-    for (let x = 0; x < COLS; x++) {
-      celdas.push({ x, y, valor: random(), fase: random(TWO_PI) });
-    }
-  }
+  // Reduce la foto a una cuadrícula de COLS x COLS y guarda sus píxeles
+  foto.resize(COLS, COLS);
+  foto.loadPixels();
 }
 
 function draw() {
   background(0);
   const lado = width / COLS;
 
-  for (const c of celdas) {
-    // Pulso suave que se repite en bucle
-    const brillo = c.valor * (0.55 + 0.45 * sin(frameCount * 0.02 + c.fase));
-    if (brillo > 0.55) {
-      fill(LIMA[0], LIMA[1], LIMA[2], 255 * brillo);
-    } else {
-      fill(40 + brillo * 80);
+  for (let y = 0; y < COLS; y++) {
+    for (let x = 0; x < COLS; x++) {
+      const i = (y * COLS + x) * 4;
+      const r = foto.pixels[i];
+      const g = foto.pixels[i + 1];
+      const b = foto.pixels[i + 2];
+      const brillo = (r + g + b) / 3 / 255;
+
+      // Pulso suave que se repite en bucle
+      const pulso = 0.85 + 0.15 * sin(frameCount * 0.03 + (x + y) * 0.4);
+
+      if (brillo > 0.5) {
+        fill(LIMA[0], LIMA[1], LIMA[2], 255 * pulso);
+      } else {
+        fill(brillo * 200 * pulso);
+      }
+      rect(x * lado, y * lado, lado - 2, lado - 2);
     }
-    rect(c.x * lado, c.y * lado, lado - 2, lado - 2);
   }
 }
