@@ -49,9 +49,8 @@ if (contenedorHero) {
           celdas.push({
             x: x * CELDA,
             y: y * CELDA,
-            color: [r, v, b],
-            orden: (p.random(0.6) + distancia * 0.4) / 0.7, // 0..1
-            lima: p.random() < 0.03
+            brillo,
+            orden: (p.random(0.6) + distancia * 0.4) / 0.7 // 0..1
           });
         }
       }
@@ -61,9 +60,20 @@ if (contenedorHero) {
       p.loop();
     }
 
+    // Paleta del vídeo de referencia: negro -> magenta -> blanco rosado
+    function colorDe(b) {
+      const oscuro = [10, 0, 10];
+      const magenta = [200, 20, 140];
+      const claro = [245, 225, 240];
+      if (b < 0.5) return mezclar(oscuro, magenta, b / 0.5);
+      return mezclar(magenta, claro, (b - 0.5) / 0.5);
+    }
+    function mezclar(a, b, t) {
+      return a.map((v, i) => v + (b[i] - v) * p.constrain(t, 0, 1));
+    }
+
     p.draw = () => {
-      p.background(10, 10, 11);
-      p.noStroke();
+      p.background(10, 0, 10);
       const t = (p.millis() - inicio) / DURACION;
 
       for (const c of celdas) {
@@ -72,14 +82,13 @@ if (contenedorHero) {
         k = k * k * (3 - 2 * k); // suavizado
         if (k <= 0) continue;
 
-        const lado = CELDA * 0.85 * k;
-        const desplazamiento = (CELDA - lado) / 2;
-        if (c.lima && k >= 1) {
-          p.fill(198, 255, 61);
-        } else {
-          p.fill(c.color[0], c.color[1], c.color[2]);
-        }
-        p.rect(c.x + desplazamiento, c.y + desplazamiento, lado, lado);
+        // Cada celda es una raya diagonal, como en el vídeo
+        const col = colorDe(c.brillo);
+        p.stroke(col[0], col[1], col[2]);
+        p.strokeWeight(CELDA * 0.28);
+        const x1 = c.x, y1 = c.y + CELDA;
+        const x2 = c.x + CELDA * k, y2 = c.y + CELDA * (1 - k);
+        p.line(x1, y1, x2, y2);
       }
 
       if (t > 1.1) p.noLoop();
