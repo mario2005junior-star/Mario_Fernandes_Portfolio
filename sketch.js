@@ -1,11 +1,12 @@
-// Retrato en píxeles con p5.js, a partir de una foto propia.
-// Cada celda toma el brillo de la foto: las celdas claras se pintan en lima
-// y las oscuras en gris. El pulso es suave y se repite en bucle.
+// Retrato en píxeles con p5.js, a partir de la foto de trabajo.
+// La foto se recorta a cuadrado y cada celda toma su color real.
+// Las celdas más claras se destacan en lima y el pulso es suave, en bucle.
 
-const COLS = 13;
+const COLS = 48;
 const LIMA = [198, 255, 61];
 
 let foto;
+let cuadricula;
 
 function preload() {
   foto = loadImage('assets/foto.jpg');
@@ -18,32 +19,37 @@ function setup() {
   lienzo.parent('retrato');
   noStroke();
 
-  // Reduce la foto a una cuadrícula de COLS x COLS y guarda sus píxeles
-  foto.resize(COLS, COLS);
-  foto.loadPixels();
+  // Recorta la foto a cuadrado (tipo "cover") y la reduce a COLS x COLS
+  cuadricula = createGraphics(COLS, COLS);
+  cuadricula.pixelDensity(1);
+  const escala = Math.max(COLS / foto.width, COLS / foto.height);
+  const dw = foto.width * escala;
+  const dh = foto.height * escala;
+  cuadricula.image(foto, (COLS - dw) / 2, (COLS - dh) / 2, dw, dh);
+  cuadricula.loadPixels();
 }
 
 function draw() {
-  background(0);
+  background(10, 10, 11);
   const lado = width / COLS;
 
   for (let y = 0; y < COLS; y++) {
     for (let x = 0; x < COLS; x++) {
       const i = (y * COLS + x) * 4;
-      const r = foto.pixels[i];
-      const g = foto.pixels[i + 1];
-      const b = foto.pixels[i + 2];
-      const brillo = (r + g + b) / 3 / 255;
+      const r = cuadricula.pixels[i];
+      const g = cuadricula.pixels[i + 1];
+      const b = cuadricula.pixels[i + 2];
+      const brillo = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
       // Pulso suave que se repite en bucle
-      const pulso = 0.85 + 0.15 * sin(frameCount * 0.03 + (x + y) * 0.4);
+      const pulso = 0.9 + 0.1 * sin(frameCount * 0.03 + (x + y) * 0.3);
 
-      if (brillo > 0.5) {
+      if (brillo > 0.75) {
         fill(LIMA[0], LIMA[1], LIMA[2], 255 * pulso);
       } else {
-        fill(brillo * 200 * pulso);
+        fill(r * pulso, g * pulso, b * pulso);
       }
-      rect(x * lado, y * lado, lado - 2, lado - 2);
+      rect(x * lado, y * lado, lado - 1.5, lado - 1.5);
     }
   }
 }
