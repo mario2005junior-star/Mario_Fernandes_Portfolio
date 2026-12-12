@@ -8,7 +8,8 @@ const PROYECTOS = {
     categoria: 'Objeto sensorial',
     resumen: 'Un espacio para desestresarte en momentos incómodos. Dos objetos que puedes tocar, con música de fondo, para relajarte y bajar el ritmo.',
     herramientas: ['Arduino'],
-    imagenes: ['alba-1.jpg', 'alba-2.jpg', 'alba-3.jpg', 'alba-4.jpg', 'alba-5.jpg']
+    imagenes: ['alba-1.jpg', 'alba-2.jpg', 'alba-3.jpg', 'alba-4.jpg', 'alba-5.jpg'],
+    video: 'alba.mp4'
   },
   randomwalk: {
     titulo: 'Random walk',
@@ -60,6 +61,13 @@ p.imagenes.forEach(archivo => {
   galeria.appendChild(img);
 });
 if (p.imagenes.length === 0) galeria.remove();
+
+const bloqueVideo = document.getElementById('video-proyecto');
+if (p.video) {
+  bloqueVideo.outerHTML = `<video class="video-real" controls playsinline preload="metadata" src="assets/videos/${p.video}"></video>`;
+} else {
+  bloqueVideo.remove();
+}
 
 const lista = document.getElementById('herramientas');
 if (p.herramientas.length === 0) {
