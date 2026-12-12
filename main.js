@@ -47,18 +47,32 @@ document.addEventListener('DOMContentLoaded', () => {
   observador.observe(trabajo);
 });
 
-// Al pulsar "Explorar el trabajo": la portada sale hacia arriba y luego baja a Trabajo
+// Al pulsar "Explorar el trabajo": la portada se disuelve entera, luego aparece Trabajo
 document.addEventListener('DOMContentLoaded', () => {
   const cta = document.querySelector('.cta');
   const inicio = document.getElementById('inicio');
   const trabajo = document.getElementById('trabajo');
   if (!cta || !inicio || !trabajo) return;
+
   cta.addEventListener('click', (e) => {
     e.preventDefault();
+    if (inicio.classList.contains('saliendo')) return;
     inicio.classList.add('saliendo');
-    setTimeout(() => {
-      trabajo.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(() => inicio.classList.remove('saliendo'), 900);
-    }, 650);
+
+    let hecho = false;
+    const entrar = () => {
+      if (hecho) return;
+      hecho = true;
+      inicio.removeEventListener('transitionend', alTerminar);
+      // Salto sin scroll animado: la portada ya está invisible
+      window.scrollTo({ top: trabajo.getBoundingClientRect().top + window.scrollY, behavior: 'auto' });
+      trabajo.classList.remove('entrando');
+      void trabajo.offsetWidth;
+      trabajo.classList.add('entrando');
+      requestAnimationFrame(() => inicio.classList.remove('saliendo'));
+    };
+    const alTerminar = (ev) => { if (ev.target === inicio && ev.propertyName === 'opacity') entrar(); };
+    inicio.addEventListener('transitionend', alTerminar);
+    setTimeout(entrar, 1100); // respaldo si no hay transición
   });
 });
