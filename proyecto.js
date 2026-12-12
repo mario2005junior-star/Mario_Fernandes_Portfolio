@@ -178,7 +178,6 @@ color colorFromPosition(int px, int py) {
 
   const LADO = 600;           // size(600, 600) del código original
   const FPS_MS = 33;          // ~30 fotogramas por segundo
-  const FRAMES_TOTALES = 1500;
   let escala = 1;
   const A = { x: LADO / 2, y: LADO / 2, paso: 3 };   // randomWalk
   const B = { x: LADO / 2, y: LADO / 2, paso: 4 };   // randomWalk1
@@ -251,18 +250,16 @@ color colorFromPosition(int px, int py) {
   function ciclo() {
     preparar();
     if (reducido) {
-      for (let i = 0; i < FRAMES_TOTALES; i++) fotograma();
+      // Sin movimiento: se dibuja un trozo fijo y se queda así
+      for (let i = 0; i < 1500; i++) fotograma();
       pre.textContent = CODIGO;
-      setTimeout(ciclo, 6000);
       return;
     }
+    // Paseo infinito: no se reinicia; solo vuelve a empezar al recargar la página
     escribirLineas(0, () => {
-      let hechos = 0;
       const paso = () => {
         fotograma();
-        hechos++;
-        if (hechos < FRAMES_TOTALES) setTimeout(paso, FPS_MS);
-        else setTimeout(ciclo, 4000);
+        setTimeout(paso, FPS_MS);
       };
       paso();
     });
