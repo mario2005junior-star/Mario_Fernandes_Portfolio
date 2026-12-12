@@ -1,16 +1,18 @@
-// Cara en píxeles que se construye en la portada (estilo referencia Vadim Carazan).
-// Cada celda toma el color de la foto y aparece según su posición; el centro se forma antes.
+// Cara en píxeles que ocupa toda la portada y se construye desde el centro.
+// Cada píxel toma un color de la foto, cuantizado a pocos tonos magenta y blanco.
 
 const contenedorHero = document.getElementById('hero-retrato');
 
 if (contenedorHero) {
   const DURACION = 4500; // ms hasta que la imagen está completa
-  const CELDA = 9;       // tamaño de cada píxel en px
+  const COLUMNAS = 64;   // número de píxeles en horizontal
+  const NIVELES = 6;     // tonos distintos (efecto pixelart)
 
   new p5((p) => {
     let foto;
     let celdas = [];
     let inicio = 0;
+    let celda = 10;
 
     p.preload = () => {
       foto = p.loadImage('assets/cara.jpg');
@@ -23,33 +25,34 @@ if (contenedorHero) {
     };
 
     function construir() {
-      const cols = Math.floor(p.width / CELDA);
-      const filas = Math.floor(p.height / CELDA);
+      celda = Math.max(8, Math.round(p.width / COLUMNAS));
+      const cols = Math.ceil(p.width / celda);
+      const filas = Math.ceil(p.height / celda);
 
-      // Recorta la foto tipo "cover" a la cuadrícula y lee sus colores
+      // Escala la foto para cubrir la cuadrícula; centra la cara (a ~40% de la altura de la foto)
       const g = p.createGraphics(cols, filas);
       g.pixelDensity(1);
       const escala = Math.max(cols / foto.width, filas / foto.height);
       const dw = foto.width * escala;
       const dh = foto.height * escala;
-      g.image(foto, (cols - dw) / 2, (filas - dh) / 2, dw, dh);
+      const dx = (cols - dw) / 2;
+      const dy = Math.min(0, Math.max(filas - dh, filas / 2 - dh * 0.4));
+      g.image(foto, dx, dy, dw, dh);
       g.loadPixels();
 
       celdas = [];
       for (let y = 0; y < filas; y++) {
         for (let x = 0; x < cols; x++) {
           const i = (y * cols + x) * 4;
-          const r = g.pixels[i];
-          const v = g.pixels[i + 1];
-          const b = g.pixels[i + 2];
-          const brillo = (0.299 * r + 0.587 * v + 0.114 * b) / 255;
+          const brillo = (0.299 * g.pixels[i] + 0.587 * g.pixels[i + 1] + 0.114 * g.pixels[i + 2]) / 255;
           if (brillo < 0.12) continue; // los oscuros se quedan en negro
 
+          const nivel = Math.floor(brillo * NIVELES) / NIVELES;
           const distancia = Math.hypot((x - cols / 2) / cols, (y - filas / 2) / filas);
           celdas.push({
-            x: x * CELDA,
-            y: y * CELDA,
-            brillo,
+            x: x * celda,
+            y: y * celda,
+            brillo: nivel,
             orden: (p.random(0.6) + distancia * 0.4) / 0.7 // 0..1
           });
         }
@@ -60,7 +63,7 @@ if (contenedorHero) {
       p.loop();
     }
 
-    // Paleta del vídeo de referencia: negro -> magenta -> blanco rosado
+    // Paleta: negro -> magenta -> blanco rosado
     function colorDe(b) {
       const oscuro = [10, 0, 10];
       const magenta = [200, 20, 140];
@@ -75,6 +78,7 @@ if (contenedorHero) {
     p.draw = () => {
       p.background(10, 0, 10);
       const t = (p.millis() - inicio) / DURACION;
+      p.noStroke();
 
       for (const c of celdas) {
         const comienzo = c.orden * 0.75;
@@ -82,13 +86,11 @@ if (contenedorHero) {
         k = k * k * (3 - 2 * k); // suavizado
         if (k <= 0) continue;
 
-        // Cada celda es una raya diagonal, como en el vídeo
         const col = colorDe(c.brillo);
-        p.stroke(col[0], col[1], col[2]);
-        p.strokeWeight(CELDA * 0.28);
-        const x1 = c.x, y1 = c.y + CELDA;
-        const x2 = c.x + CELDA * k, y2 = c.y + CELDA * (1 - k);
-        p.line(x1, y1, x2, y2);
+        p.fill(col[0], col[1], col[2]);
+        const lado = celda * k;
+        const margen = (celda - lado) / 2;
+        p.rect(c.x + margen, c.y + margen, lado, lado);
       }
 
       if (t > 1.1) p.noLoop();
