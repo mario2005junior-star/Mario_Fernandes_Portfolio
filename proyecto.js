@@ -27,7 +27,8 @@ const PROYECTOS = {
     resumen: 'Una web de autocrítica: ¿sabes distinguir una noticia real de una falsa? Juega, mide tu criterio y descubre lo que se te escapa.',
     herramientas: ['Página web interactiva'],
     imagenes: ['guessnew-1.png', 'guessnew-2.png'],
-    demo: 'guessnew'
+    demo: 'guessnew',
+    tema: 'diario'
   },
   pixelart: {
     titulo: 'PixelArt',
@@ -52,6 +53,7 @@ const PROYECTOS = {
 const clave = new URLSearchParams(window.location.search).get('p');
 const p = PROYECTOS[clave] || PROYECTOS.alba;
 
+if (p.tema) document.body.classList.add('tema-' + p.tema);
 document.title = `${p.titulo} · Mario Junior Fernandes de Melo`;
 document.getElementById('titulo').textContent = p.titulo;
 document.getElementById('categoria').textContent = `${p.anio} · ${p.categoria}`;
