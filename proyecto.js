@@ -272,12 +272,34 @@ color colorFromPosition(int px, int py) {
 }
 
 
-// Pixel art en vivo: el sketch de p5 corre en un iframe para no interferir con la página
+// Pixel art en vivo: el sketch corre en un iframe y su código se escribe línea a línea al lado
 function montarPixelArt(contenedor) {
+  const bloque = document.createElement('div');
+  bloque.className = 'demo-walk';
+
   const iframe = document.createElement('iframe');
   iframe.className = 'demo-iframe';
   iframe.src = 'pixelart-demo.html';
   iframe.title = 'Pixel art en vivo';
-  iframe.loading = 'lazy';
-  contenedor.appendChild(iframe);
+
+  const pre = document.createElement('pre');
+  pre.className = 'demo-codigo demo-codigo--alto';
+
+  bloque.append(iframe, pre);
+  contenedor.appendChild(bloque);
+
+  const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  fetch('pixelart-sketch.js?v=2')
+    .then(r => r.text())
+    .then(texto => {
+      const lineas = texto.split('\n');
+      const escribir = (n) => {
+        pre.textContent = lineas.slice(0, n).join('\n') + (n < lineas.length ? '\n▍' : '');
+        pre.scrollTop = pre.scrollHeight;
+        if (n < lineas.length) setTimeout(() => escribir(n + 1), reducido ? 0 : 120);
+      };
+      escribir(0);
+    })
+    .catch(() => pre.remove());
 }

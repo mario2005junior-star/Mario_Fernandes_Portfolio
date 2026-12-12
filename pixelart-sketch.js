@@ -153,8 +153,6 @@ function drawImageSaturated2(img, posX, posY) {
     }
   }
 
-  // Imagen pequeña encima
-  image(img, posX + 50, posY + 50, 100, 100)
 }
 
 // EFECTO 5 - Sin lupa
