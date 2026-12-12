@@ -41,7 +41,8 @@ const PROYECTOS = {
     categoria: 'App',
     resumen: 'Descripción pendiente.',
     herramientas: [],
-    imagenes: ['bubblestable-1.png']
+    imagenes: ['bubblestable-1.png'],
+    video: 'bubblestable.mp4'
   }
 };
 
