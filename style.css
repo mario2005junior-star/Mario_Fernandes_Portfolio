@@ -261,3 +261,5 @@ body.tema-diario .etiqueta { color: #5a5a5a; font-family: Georgia, 'Times New Ro
 body.tema-diario .resumen { color: #333; }
 body.tema-diario .herramientas li { color: #333; }
 body.tema-diario .demo-juego { border: 1px solid #1c1c1c; border-radius: 0; background: #fff; }
+body.tema-diario .cabecera-simple { background: #e7e5df; border-bottom: 1px solid #1c1c1c; }
+body.tema-diario h1 { font-size: clamp(56px, 9vw, 120px); line-height: 1; overflow-wrap: anywhere; }
