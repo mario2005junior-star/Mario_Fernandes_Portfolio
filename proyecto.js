@@ -40,7 +40,7 @@ const PROYECTOS = {
     categoria: 'App',
     resumen: 'Descripción pendiente.',
     herramientas: [],
-    imagenes: []
+    imagenes: ['bubblestable-1.png']
   }
 };
 
