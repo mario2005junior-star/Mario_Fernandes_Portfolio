@@ -157,14 +157,14 @@ function paso() {
   function escribirCodigo(i, alTerminar) {
     pre.textContent = CODIGO.slice(0, i) + (i < CODIGO.length ? '▍' : '');
     if (i < CODIGO.length) {
-      setTimeout(() => escribirCodigo(i + 1, alTerminar), reducido ? 0 : 14);
+      setTimeout(() => escribirCodigo(i + 1, alTerminar), reducido ? 0 : 45);
     } else {
       alTerminar();
     }
   }
 
   const PASOS_TOTALES = 14000;
-  const PASOS_POR_FRAME = 40;
+  const PASOS_POR_FRAME = 8;
 
   function ciclo() {
     preparar();
