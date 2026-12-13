@@ -77,6 +77,10 @@ if (p.demo === 'randomwalk') {
 } else if (p.demo === 'guessnew') {
   montarJuego(galeria, 'guessnew/index.html', 'Guessnew · ¿Fake news o noticia real?');
 } else if (p.demo === 'spotify') {
+  const captura = document.createElement('img');
+  captura.src = 'assets/proyectos/spotify-1.jpg';
+  captura.alt = p.titulo;
+  galeria.appendChild(captura);
   montarJuego(galeria, 'https://mario2005junior-star.github.io/Proyecto_Web_Elisava_Mario/', 'Mis datos de Spotify · web');
 } else {
   p.imagenes.forEach(archivo => {
