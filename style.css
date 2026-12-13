@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Space+Grotesk:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=JetBrains+Mono:wght@400;700&family=Silkscreen&display=swap');
 
 :root {
   --negro: #0a0a0b;
@@ -12,7 +12,7 @@
 body {
   background: var(--negro);
   color: var(--blanco);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 16px;
   min-width: 1440px;
 }
@@ -47,7 +47,7 @@ a { color: inherit; text-decoration: none; }
   justify-content: space-between;
   align-items: flex-start;
 }
-.logo { font-size: 28px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; color: var(--blanco); }
+.logo { font-size: 28px; font-weight: 700; font-family: 'Archivo', sans-serif; color: var(--blanco); }
 .dato { display: flex; flex-direction: column; gap: 6px; font-size: 18px; }
 .dato .etiqueta { color: var(--gris); font-size: 14px; }
 .cabecera a:hover { color: var(--lima); }
@@ -129,7 +129,7 @@ a { color: inherit; text-decoration: none; }
 }
 .tarjeta h3 { font-size: 40px; font-weight: 700; margin-top: 24px; line-height: 1.1; }
 .tarjeta .meta {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-size: 20px;
   margin-top: 8px;
   color: var(--gris);
@@ -275,3 +275,6 @@ body.tema-globos .proyecto { text-shadow: 0 0 8px #000, 0 0 3px #000; }
 .formulario input, .formulario select, .formulario textarea { font: inherit; font-size: 20px; padding: 12px; border: 1px solid currentColor; background: transparent; color: inherit; }
 .formulario button { justify-self: start; font: inherit; font-size: 20px; padding: 12px 28px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
 .formulario button:focus-visible, .formulario input:focus-visible, .formulario select:focus-visible, .formulario textarea:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Tipografía aprobada: Silkscreen para portada y titulares */
+.nombre, .statement, .titulo-seccion { font-family: 'Silkscreen', monospace; font-weight: 400; }
