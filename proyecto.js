@@ -55,7 +55,7 @@ const PROYECTOS = {
     categoria: 'Web y datos',
     resumen: 'Una web sobre salud auditiva construida con mis propios datos de Spotify. Veo cuántas horas escucho, a qué volumen y cuánto riesgo tiene, y puedes probar tu propia calculadora.',
     herramientas: ['HTML', 'CSS', 'JavaScript'],
-    imagenes: ['spotify-1.jpg'],
+    imagenes: ['spotify-portada.jpg'],
     demo: 'spotify'
   }
 };
@@ -78,7 +78,7 @@ if (p.demo === 'randomwalk') {
   montarJuego(galeria, 'guessnew/index.html', 'Guessnew · ¿Fake news o noticia real?');
 } else if (p.demo === 'spotify') {
   const captura = document.createElement('img');
-  captura.src = 'assets/proyectos/spotify-1.jpg';
+  captura.src = 'assets/proyectos/spotify-portada.jpg';
   captura.alt = p.titulo;
   galeria.appendChild(captura);
   montarJuego(galeria, 'https://mario2005junior-star.github.io/Proyecto_Web_Elisava_Mario/', 'Mis datos de Spotify · web');
