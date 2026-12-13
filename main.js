@@ -1,3 +1,35 @@
+// Siempre se empieza en la portada: no se recuerda la posición de la página anterior
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+// Muestra la sección Trabajo, que está oculta hasta pulsar «Explorar mis proyectos»
+function mostrarTrabajo() {
+  const trabajo = document.getElementById('trabajo');
+  if (trabajo) trabajo.classList.remove('oculto');
+  return trabajo;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(location.search);
+  if (params.get('ver') === 'trabajo') {
+    // Vuelta desde una ficha de proyecto: se abre el trabajo directamente
+    history.replaceState(null, '', location.pathname);
+    const trabajo = mostrarTrabajo();
+    if (trabajo) trabajo.scrollIntoView({ behavior: 'auto' });
+  } else {
+    window.scrollTo(0, 0);
+    if (location.hash) history.replaceState(null, '', location.pathname);
+  }
+
+  const enlaceTrabajo = document.getElementById('enlace-trabajo');
+  if (enlaceTrabajo) {
+    enlaceTrabajo.addEventListener('click', (e) => {
+      e.preventDefault();
+      const trabajo = mostrarTrabajo();
+      if (trabajo) trabajo.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+});
+
 // Duplica las tarjetas para que el carrusel no tenga pausas
 // y anima las letras del nombre al cargar.
 
@@ -57,6 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
   cta.addEventListener('click', (e) => {
     e.preventDefault();
     if (inicio.classList.contains('saliendo')) return;
+    mostrarTrabajo();
     inicio.classList.add('saliendo');
 
     let hecho = false;

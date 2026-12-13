@@ -281,3 +281,6 @@ body.tema-globos .proyecto { text-shadow: 0 0 8px #000, 0 0 3px #000; }
 
 /* Silkscreen es más ancha: el nombre se ajusta para verse entero */
 .nombre { font-size: 2.8vw; letter-spacing: 0; line-height: 1.1; white-space: normal; }
+
+/* Trabajo solo aparece al pulsar Explorar mis proyectos o Trabajos seleccionados */
+.trabajo.oculto { display: none; }
