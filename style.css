@@ -284,3 +284,14 @@ body.tema-globos .proyecto { text-shadow: 0 0 8px #000, 0 0 3px #000; }
 
 /* Trabajo solo aparece al pulsar Explorar mis proyectos o Trabajos seleccionados */
 .trabajo.oculto { display: none; }
+
+/* Portada: datos en bloques oscuros para que se lean sobre cualquier fondo */
+.inicio .dato {
+  background: var(--negro);
+  color: var(--blanco);
+  padding: 10px 16px;
+  border-radius: 18px;
+  align-self: flex-start;
+}
+.inicio .dato .etiqueta { color: var(--lima); }
+.inicio .dato a { color: var(--blanco); }
