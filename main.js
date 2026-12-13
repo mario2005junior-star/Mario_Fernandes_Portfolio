@@ -3,9 +3,13 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 // Muestra la sección Trabajo, que está oculta hasta pulsar «Explorar mis proyectos»
 function mostrarTrabajo() {
-  const trabajo = document.getElementById('trabajo');
-  if (trabajo) trabajo.classList.remove('oculto');
-  return trabajo;
+  // Desbloquea el scroll y muestra Trabajo, Sobre mí y Contacto
+  document.body.classList.remove('bloqueado');
+  ['trabajo', 'sobre-mi', 'contacto'].forEach(id => {
+    const seccion = document.getElementById(id);
+    if (seccion) seccion.classList.remove('oculto');
+  });
+  return document.getElementById('trabajo');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
