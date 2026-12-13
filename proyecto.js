@@ -53,7 +53,7 @@ const PROYECTOS = {
     titulo: 'Mis datos de Spotify',
     anio: '2026',
     categoria: 'Web y datos',
-    resumen: 'Una web sobre salud auditiva construida con mis propios datos de Spotify. Veo cuántas horas escucho, a qué volumen y cuánto riesgo tiene, y puedes probar tu propia calculadora.',
+    resumen: 'Una comparativa con datos reales de salud auditiva, contada con un lenguaje sencillo y cercano para que la entienda cualquiera. Es interactiva: puedes calcular tu propio riesgo de exposición al ruido con tus horas y tu volumen.',
     herramientas: ['HTML', 'CSS', 'JavaScript'],
     imagenes: ['spotify-portada.jpg'],
     demo: 'spotify'
