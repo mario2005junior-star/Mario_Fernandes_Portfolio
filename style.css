@@ -278,3 +278,6 @@ body.tema-globos .proyecto { text-shadow: 0 0 8px #000, 0 0 3px #000; }
 
 /* Tipografía aprobada: Silkscreen para portada y titulares */
 .nombre, .statement, .titulo-seccion { font-family: 'Silkscreen', monospace; font-weight: 400; }
+
+/* Silkscreen es más ancha: el nombre se ajusta para verse entero */
+.nombre { font-size: 2.8vw; letter-spacing: 0; line-height: 1.1; white-space: normal; }
