@@ -48,6 +48,15 @@ const PROYECTOS = {
     imagenes: ['bubblestable-1.png'],
     video: 'bubblestable.mp4',
     tema: 'globos'
+  },
+  spotify: {
+    titulo: 'Mis datos de Spotify',
+    anio: '2026',
+    categoria: 'Web y datos',
+    resumen: 'Una web sobre salud auditiva construida con mis propios datos de Spotify. Veo cuántas horas escucho, a qué volumen y cuánto riesgo tiene, y puedes probar tu propia calculadora.',
+    herramientas: ['HTML', 'CSS', 'JavaScript'],
+    imagenes: ['spotify-1.jpg'],
+    demo: 'spotify'
   }
 };
 
@@ -67,6 +76,8 @@ if (p.demo === 'randomwalk') {
   montarPixelArt(galeria);
 } else if (p.demo === 'guessnew') {
   montarJuego(galeria, 'guessnew/index.html', 'Guessnew · ¿Fake news o noticia real?');
+} else if (p.demo === 'spotify') {
+  montarJuego(galeria, 'https://mario2005junior-star.github.io/Proyecto_Web_Elisava_Mario/', 'Mis datos de Spotify · web');
 } else {
   p.imagenes.forEach(archivo => {
     const img = document.createElement('img');
