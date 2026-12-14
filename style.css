@@ -292,6 +292,8 @@ body.tema-diario .resumen { color: #333; }
 body.tema-diario .herramientas li { color: #1c1c1c; }
 /* El check lima no se ve sobre el papel: en negro */
 body.tema-diario .herramientas li::before { color: #1c1c1c; }
+/* La etiqueta de Herramientas va alineada con su lista, no centrada */
+body.tema-diario .cabecera-proyecto .etiqueta { text-align: left; }
 body.tema-diario .demo-juego { border: 1px solid #1c1c1c; border-radius: 0; background: #fff; }
 body.tema-diario .cabecera-simple { background: #e7e5df; border-bottom: 1px solid #1c1c1c; }
 body.tema-diario h1 { font-size: clamp(56px, 9vw, 120px); line-height: 1; overflow-wrap: anywhere; }

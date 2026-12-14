@@ -25,7 +25,7 @@ const PROYECTOS = {
     anio: '2026',
     categoria: 'Juego de verificación',
     resumen: 'Una web de autocrítica: ¿sabes distinguir una noticia real de una falsa? Juega, mide tu criterio y descubre lo que se te escapa.',
-    herramientas: ['Página web interactiva'],
+    herramientas: ['HTML', 'Visual Studio Code'],
     imagenes: ['guessnew-1.png', 'guessnew-2.png'],
     demo: 'guessnew',
     tema: 'diario'
