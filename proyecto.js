@@ -82,6 +82,8 @@ if (p.demo === 'randomwalk') {
   captura.alt = p.titulo;
   galeria.appendChild(captura);
   montarJuego(galeria, 'https://mario2005junior-star.github.io/Proyecto_Web_Elisava_Mario/', 'Mis datos de Spotify · web');
+} else if (p.imagenes.length > 1) {
+  montarCarrusel(galeria, p.imagenes.map(archivo => `assets/proyectos/${archivo}`), p.titulo);
 } else {
   p.imagenes.forEach(archivo => {
     const img = document.createElement('img');
@@ -325,6 +327,42 @@ function montarPixelArt(contenedor) {
       escribir(0);
     })
     .catch(() => pre.remove());
+}
+
+// Varias imágenes del proyecto agrupadas en un carrusel con flechas y contador
+function montarCarrusel(contenedor, rutas, titulo) {
+  const caja = document.createElement('div');
+  caja.className = 'carrusel-proyecto';
+  caja.innerHTML = `
+    <div class="carrusel-pista"></div>
+    <div class="carrusel-controles">
+      <button type="button" class="carrusel-anterior" aria-label="Imagen anterior">←</button>
+      <span class="carrusel-contador" aria-live="polite"></span>
+      <button type="button" class="carrusel-siguiente" aria-label="Imagen siguiente">→</button>
+    </div>`;
+
+  const pista = caja.querySelector('.carrusel-pista');
+  rutas.forEach((ruta) => {
+    const img = document.createElement('img');
+    img.src = ruta;
+    img.alt = titulo;
+    img.loading = 'lazy';
+    pista.appendChild(img);
+  });
+
+  const contador = caja.querySelector('.carrusel-contador');
+  const actualizar = () => {
+    const indice = Math.round(pista.scrollLeft / pista.clientWidth);
+    contador.textContent = `${indice + 1} / ${rutas.length}`;
+  };
+  const mover = (direccion) => pista.scrollBy({ left: direccion * pista.clientWidth, behavior: 'smooth' });
+
+  caja.querySelector('.carrusel-anterior').addEventListener('click', () => mover(-1));
+  caja.querySelector('.carrusel-siguiente').addEventListener('click', () => mover(1));
+  pista.addEventListener('scroll', actualizar, { passive: true });
+  actualizar();
+
+  contenedor.appendChild(caja);
 }
 
 // Juego jugable dentro de la página del proyecto (web estática en su propia carpeta)
