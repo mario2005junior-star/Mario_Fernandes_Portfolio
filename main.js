@@ -14,11 +14,12 @@ function mostrarTrabajo() {
 
 document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(location.search);
-  if (params.get('ver') === 'trabajo') {
-    // Vuelta desde una ficha de proyecto: se abre el trabajo directamente
+  const destino = params.get('ver');
+  if (['trabajo', 'sobre-mi', 'contacto'].includes(destino)) {
+    // Vuelta desde una ficha de proyecto o desde el menú de otra página
     history.replaceState(null, '', location.pathname);
-    const trabajo = mostrarTrabajo();
-    if (trabajo) trabajo.scrollIntoView({ behavior: 'auto' });
+    mostrarTrabajo();
+    document.getElementById(destino)?.scrollIntoView({ behavior: 'auto' });
   } else {
     window.scrollTo(0, 0);
     if (location.hash) history.replaceState(null, '', location.pathname);
@@ -32,6 +33,20 @@ document.addEventListener('DOMContentLoaded', () => {
       if (trabajo) trabajo.scrollIntoView({ behavior: 'smooth' });
     });
   }
+
+  // Menú fijo: lleva a cada parte de la web sin volver a la portada
+  document.querySelectorAll('[data-ir]').forEach((enlace) => {
+    enlace.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = enlace.dataset.ir;
+      if (id === 'inicio') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      mostrarTrabajo();
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
 });
 
 // Duplica las tarjetas para que el carrusel no tenga pausas

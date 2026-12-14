@@ -296,3 +296,24 @@ body.tema-globos .proyecto { text-shadow: 0 0 8px #000, 0 0 3px #000; }
 }
 .inicio .dato .etiqueta { color: var(--lima); }
 .inicio .dato a { color: var(--blanco); }
+
+/* Menú fijo: visible en todas las partes de la web */
+.menu-links { display: flex; gap: 40px; font-size: 18px; }
+.menu-links a:hover { color: var(--lima); }
+
+/* En la portada no se muestra: aparece al desbloquear el trabajo */
+.menu-fijo {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 80px;
+  background: var(--negro);
+}
+body:not(.bloqueado) .menu-fijo { display: flex; }
+.menu-fijo .logo:hover { color: var(--lima); }
+
+/* Las secciones no quedan tapadas por el menú al llegar a ellas */
+.trabajo, .sobre-mi, .contacto { scroll-margin-top: 120px; }
