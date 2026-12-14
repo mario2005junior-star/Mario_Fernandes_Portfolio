@@ -12,6 +12,12 @@ function mostrarTrabajo() {
   return document.getElementById('trabajo');
 }
 
+// Una vez desbloqueado, la portada deja de existir en la página:
+// ya no se puede subir a ella con el scroll, solo desde el menú
+function ocultarPortada() {
+  document.getElementById('inicio')?.classList.add('oculto');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(location.search);
   const destino = params.get('ver');
@@ -19,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Vuelta desde una ficha de proyecto o desde el menú de otra página
     history.replaceState(null, '', location.pathname);
     mostrarTrabajo();
+    ocultarPortada();
     document.getElementById(destino)?.scrollIntoView({ behavior: 'auto' });
   } else {
     window.scrollTo(0, 0);
@@ -30,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     enlaceTrabajo.addEventListener('click', (e) => {
       e.preventDefault();
       const trabajo = mostrarTrabajo();
+      ocultarPortada();
       if (trabajo) trabajo.scrollIntoView({ behavior: 'smooth' });
     });
   }
@@ -136,7 +144,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (hecho) return;
       hecho = true;
       inicio.removeEventListener('transitionend', alTerminar);
-      // Salto sin scroll animado: la portada ya está invisible
+      // Salto sin scroll animado: la portada ya está invisible y se retira de la página
+      ocultarPortada();
       window.scrollTo({ top: trabajo.getBoundingClientRect().top + window.scrollY, behavior: 'auto' });
       trabajo.classList.remove('entrando');
       void trabajo.offsetWidth;
