@@ -77,7 +77,6 @@ if (p.demo === 'randomwalk') {
   montarPixelArt(galeria);
 } else if (p.demo === 'guessnew') {
   montarJuego(galeria, 'guessnew/index.html', 'Guessnew · ¿Fake news o noticia real?');
-} else if (p.demo === 'spotify') {
 } else if (p.imagenes.length > 1) {
   montarCarrusel(galeria, p.imagenes.map(archivo => `assets/proyectos/${archivo}`), p.titulo);
 } else {
