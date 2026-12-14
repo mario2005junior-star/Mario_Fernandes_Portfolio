@@ -318,11 +318,11 @@ body.tema-globos .proyecto { text-shadow: 0 0 8px #000, 0 0 3px #000; }
 .formulario button:hover { box-shadow: 0 12px 32px rgba(198, 255, 61, 0.3); }
 .formulario button:focus-visible, .formulario input:focus-visible, .formulario select:focus-visible, .formulario textarea:focus-visible { outline: 2px solid var(--lima); outline-offset: 3px; }
 
-/* Contacto: campo de puntos interactivo en la mitad derecha */
-.contacto { position: relative; overflow: hidden; }
-.contacto > .etiqueta, .contacto > p { position: relative; z-index: 1; }
-.contacto-campo { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; z-index: 0; pointer-events: none; }
-.contacto-campo canvas { display: block; }
+/* Fondo de puntos interactivo: fijo tras el fondo, de Trabajo a Contacto */
+.fondo-puntos { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: none; }
+body:not(.bloqueado) .fondo-puntos { display: block; }
+.fondo-puntos canvas { display: block; }
+.contacto { position: relative; }
 
 /* Tipografía aprobada: Silkscreen para portada y titulares */
 .nombre, .statement, .titulo-seccion { font-family: 'Silkscreen', monospace; font-weight: 400; }
