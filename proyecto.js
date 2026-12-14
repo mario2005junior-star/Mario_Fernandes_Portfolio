@@ -78,7 +78,6 @@ if (p.demo === 'randomwalk') {
 } else if (p.demo === 'guessnew') {
   montarJuego(galeria, 'guessnew/index.html', 'Guessnew · ¿Fake news o noticia real?');
 } else if (p.demo === 'spotify') {
-  montarJuego(galeria, 'https://mario2005junior-star.github.io/Proyecto_Web_Elisava_Mario/', 'Mis datos de Spotify · web');
 } else if (p.imagenes.length > 1) {
   montarCarrusel(galeria, p.imagenes.map(archivo => `assets/proyectos/${archivo}`), p.titulo);
 } else {
@@ -89,7 +88,7 @@ if (p.demo === 'randomwalk') {
     galeria.appendChild(img);
   });
 }
-if (p.imagenes.length === 0 && !p.demo) galeria.remove();
+if (p.imagenes.length === 0) galeria.remove();
 
 if (p.tema === 'globos') montarGlobos();
 
