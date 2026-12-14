@@ -137,10 +137,17 @@ a { color: inherit; text-decoration: none; }
 
 /* Sobre mí */
 .sobre-mi { padding: 140px 80px; min-height: 1024px; }
+/* Retrato a la izquierda y statement a su derecha */
+.sobre-cabecera {
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+  margin: 48px 0 56px;
+}
 .retrato {
+  flex: 0 0 520px;
   width: 520px;
   height: 520px;
-  margin: 48px 0 56px;
 }
 .statement {
   font-size: 88px;
