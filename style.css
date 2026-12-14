@@ -378,7 +378,20 @@ body:not(.bloqueado) .fondo-puntos { display: block; }
 /* Sección actual: en lima con una línea debajo */
 .menu-links a { position: relative; }
 .menu-links a[aria-current="true"] { color: var(--lima); }
+/* Al pasar el ratón, una línea que crece debajo: se ve en cualquier tema */
+.menu-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -8px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.menu-links a:hover::after { transform: scaleX(1); }
 .menu-links a[aria-current="true"]::after {
+  transform: scaleX(1);
   content: '';
   position: absolute;
   left: 0; right: 0; bottom: -8px;
