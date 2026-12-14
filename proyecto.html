@@ -4,16 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Proyecto · Mario Junior Fernandes de Melo</title>
-  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 
   <header class="cabecera-simple">
     <a href="index.html?ver=trabajo">← Volver al trabajo</a>
-    <nav class="menu-links" aria-label="Principal">
-      <a href="index.html?ver=trabajo" aria-current="true">Trabajo</a>
-      <a href="index.html?ver=sobre-mi">Sobre mí</a>
-      <a href="index.html?ver=contacto">Contacto</a>
+    <nav class="menu-links menu-proyectos" aria-label="Proyectos">
+      <a href="proyecto.html?p=alba" data-p="alba">ALBA</a>
+      <a href="proyecto.html?p=randomwalk" data-p="randomwalk">Random walk</a>
+      <a href="proyecto.html?p=guessnew" data-p="guessnew">Guessnew</a>
+      <a href="proyecto.html?p=pixelart" data-p="pixelart">PixelArt</a>
+      <a href="proyecto.html?p=bubblestable" data-p="bubblestable">Bubblestable</a>
+      <a href="proyecto.html?p=spotify" data-p="spotify">Spotify</a>
     </nav>
     <a class="logo logo-mjf" href="index.html" aria-label="MJF"></a>
   </header>
@@ -42,5 +45,12 @@
   <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
   <script src="logo.js?v=1"></script>
   <script src="proyecto.js?v=22"></script>
+  <script>
+    // Marca en el menú el proyecto que se está viendo
+    const proyectoActual = new URLSearchParams(location.search).get('p');
+    document.querySelectorAll('.menu-proyectos a').forEach((enlace) => {
+      if (enlace.dataset.p === proyectoActual) enlace.setAttribute('aria-current', 'true');
+    });
+  </script>
 </body>
 </html>

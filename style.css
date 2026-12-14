@@ -348,6 +348,8 @@ body:not(.bloqueado) .fondo-puntos { display: block; }
 /* Menú fijo: visible en todas las partes de la web */
 .menu-links { display: flex; gap: 40px; font-size: 18px; }
 .menu-links a:hover { color: var(--lima); }
+/* Menú de proyectos en las fichas: más juntos para que quepan */
+.menu-proyectos { gap: 28px; font-size: 16px; }
 /* Sección actual: en lima con una línea debajo */
 .menu-links a { position: relative; }
 .menu-links a[aria-current="true"] { color: var(--lima); }
@@ -374,7 +376,7 @@ body:not(.bloqueado) .menu-fijo { display: flex; }
 
 /* Logo MJF interactivo (canvas p5) */
 .logo-mjf { display: block; width: 72px; height: 72px; }
-.logo-mjf canvas { display: block; cursor: crosshair; }
+.logo-mjf canvas { display: block; cursor: crosshair; border-radius: 18px; }
 
 /* Las secciones no quedan tapadas por el menú al llegar a ellas */
 .trabajo, .sobre-mi, .contacto { scroll-margin-top: 120px; }
