@@ -34,6 +34,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Resalta en el menú la sección en la que se está
+  const enlacesSeccion = document.querySelectorAll('.menu-fijo [data-ir]');
+  const marcarSeccionActual = () => {
+    if (document.body.classList.contains('bloqueado')) return;
+    const marca = window.innerHeight * 0.4;
+    let actual = null;
+    ['trabajo', 'sobre-mi', 'contacto'].forEach((id) => {
+      const seccion = document.getElementById(id);
+      if (seccion && !seccion.classList.contains('oculto') && seccion.getBoundingClientRect().top <= marca) {
+        actual = id;
+      }
+    });
+    enlacesSeccion.forEach((enlace) => {
+      if (enlace.dataset.ir === actual) enlace.setAttribute('aria-current', 'true');
+      else enlace.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', marcarSeccionActual, { passive: true });
+  marcarSeccionActual();
+
   // Menú fijo: lleva a cada parte de la web sin volver a la portada
   document.querySelectorAll('[data-ir]').forEach((enlace) => {
     enlace.addEventListener('click', (e) => {

@@ -348,6 +348,16 @@ body:not(.bloqueado) .fondo-puntos { display: block; }
 /* Menú fijo: visible en todas las partes de la web */
 .menu-links { display: flex; gap: 40px; font-size: 18px; }
 .menu-links a:hover { color: var(--lima); }
+/* Sección actual: en lima con una línea debajo */
+.menu-links a { position: relative; }
+.menu-links a[aria-current="true"] { color: var(--lima); }
+.menu-links a[aria-current="true"]::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -8px;
+  height: 2px;
+  background: var(--lima);
+}
 
 /* En la portada no se muestra: aparece al desbloquear el trabajo */
 .menu-fijo {
