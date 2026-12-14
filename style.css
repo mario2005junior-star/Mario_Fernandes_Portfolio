@@ -279,11 +279,50 @@ body.tema-globos .cabecera-simple, body.tema-globos .proyecto { position: relati
 body.tema-globos .proyecto { text-shadow: 0 0 8px #000, 0 0 3px #000; }
 
 /* Formulario de contacto */
-.formulario { display: grid; gap: 20px; max-width: 640px; margin-top: 48px; }
-.formulario label { display: grid; gap: 8px; font-size: 20px; }
-.formulario input, .formulario select, .formulario textarea { font: inherit; font-size: 20px; padding: 12px; border: 1px solid currentColor; background: transparent; color: inherit; }
-.formulario button { justify-self: start; font: inherit; font-size: 20px; padding: 12px 28px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
-.formulario button:focus-visible, .formulario input:focus-visible, .formulario select:focus-visible, .formulario textarea:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.formulario { display: grid; gap: 24px; max-width: 640px; margin-top: 48px; position: relative; z-index: 1; }
+.formulario label { display: grid; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--gris); transition: color 0.3s; }
+.formulario label:focus-within { color: var(--lima); }
+.formulario input, .formulario select, .formulario textarea {
+  font: inherit; font-family: 'Archivo', sans-serif; font-size: 20px;
+  padding: 14px 20px;
+  border: 1px solid #2a2a2e; border-radius: 18px;
+  background: #141416; color: var(--blanco);
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+.formulario textarea { resize: vertical; }
+/* Desplegable sin la flecha del navegador: flecha lima propia */
+.formulario select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--lima) 50%), linear-gradient(135deg, var(--lima) 50%, transparent 50%);
+  background-position: calc(100% - 24px) 55%, calc(100% - 18px) 55%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.formulario input:focus, .formulario select:focus, .formulario textarea:focus {
+  outline: none;
+  border-color: var(--lima);
+  background: #18181b;
+  box-shadow: 0 0 0 4px rgba(198, 255, 61, 0.15);
+}
+/* Botón en forma de píldora que se eleva al pasar el ratón */
+.formulario button {
+  justify-self: start;
+  font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700;
+  padding: 16px 40px;
+  border: 1px solid var(--lima); border-radius: 999px;
+  background: var(--lima); color: var(--negro);
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.formulario button:hover { box-shadow: 0 12px 32px rgba(198, 255, 61, 0.3); }
+.formulario button:focus-visible, .formulario input:focus-visible, .formulario select:focus-visible, .formulario textarea:focus-visible { outline: 2px solid var(--lima); outline-offset: 3px; }
+
+/* Contacto: campo de puntos interactivo en la mitad derecha */
+.contacto { position: relative; overflow: hidden; }
+.contacto > .etiqueta, .contacto > p { position: relative; z-index: 1; }
+.contacto-campo { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; z-index: 0; pointer-events: none; }
+.contacto-campo canvas { display: block; }
 
 /* Tipografía aprobada: Silkscreen para portada y titulares */
 .nombre, .statement, .titulo-seccion { font-family: 'Silkscreen', monospace; font-weight: 400; }
