@@ -55,8 +55,9 @@ const PROYECTOS = {
     categoria: 'Web y datos',
     resumen: 'Una comparativa con datos reales de salud auditiva, contada con un lenguaje sencillo y cercano para que la entienda cualquiera. Es interactiva: puedes calcular tu propio riesgo de exposición al ruido con tus horas y tu volumen.',
     herramientas: ['HTML', 'CSS', 'JavaScript'],
-    imagenes: ['spotify-portada.jpg'],
-    demo: 'spotify'
+    imagenes: [],
+    demo: 'spotify',
+    codigo: 'https://github.com/mario2005junior-star/Proyecto_Web_Elisava_Mario'
   }
 };
 
@@ -77,10 +78,6 @@ if (p.demo === 'randomwalk') {
 } else if (p.demo === 'guessnew') {
   montarJuego(galeria, 'guessnew/index.html', 'Guessnew · ¿Fake news o noticia real?');
 } else if (p.demo === 'spotify') {
-  const captura = document.createElement('img');
-  captura.src = 'assets/proyectos/spotify-portada.jpg';
-  captura.alt = p.titulo;
-  galeria.appendChild(captura);
   montarJuego(galeria, 'https://mario2005junior-star.github.io/Proyecto_Web_Elisava_Mario/', 'Mis datos de Spotify · web');
 } else if (p.imagenes.length > 1) {
   montarCarrusel(galeria, p.imagenes.map(archivo => `assets/proyectos/${archivo}`), p.titulo);
@@ -92,7 +89,7 @@ if (p.demo === 'randomwalk') {
     galeria.appendChild(img);
   });
 }
-if (p.imagenes.length === 0) galeria.remove();
+if (p.imagenes.length === 0 && !p.demo) galeria.remove();
 
 if (p.tema === 'globos') montarGlobos();
 
@@ -104,6 +101,15 @@ if (p.video) {
 }
 
 const lista = document.getElementById('herramientas');
+if (p.codigo) {
+  const enlace = document.createElement('a');
+  enlace.href = p.codigo;
+  enlace.target = '_blank';
+  enlace.rel = 'noopener';
+  enlace.textContent = 'Ver el código en GitHub →';
+  document.getElementById('resumen').insertAdjacentElement('afterend', enlace);
+}
+
 if (p.herramientas.length === 0) {
   lista.parentElement.remove();
 } else {
