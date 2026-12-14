@@ -352,9 +352,13 @@ function montarCarrusel(contenedor, rutas, titulo) {
 
   const contador = caja.querySelector('.carrusel-contador');
   const actualizar = () => {
-    const indice = Math.round(pista.scrollLeft / pista.clientWidth);
+    const ancho = pista.clientWidth;
+    const indice = ancho ? Math.round(pista.scrollLeft / ancho) : 0;
     contador.textContent = `${indice + 1} / ${rutas.length}`;
   };
+  window.addEventListener('resize', actualizar);
+  // Carrusel y vídeo van a la misma altura, uno al lado del otro
+  document.getElementById('medios')?.classList.add('con-carrusel');
   const mover = (direccion) => pista.scrollBy({ left: direccion * pista.clientWidth, behavior: 'smooth' });
 
   caja.querySelector('.carrusel-anterior').addEventListener('click', () => mover(-1));

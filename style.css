@@ -212,10 +212,15 @@ a { color: inherit; text-decoration: none; }
 .galeria img { width: 100%; height: auto; display: block; border-radius: 24px; }
 
 /* Carrusel de imágenes del proyecto */
-.carrusel-proyecto { display: grid; gap: 20px; width: min(100%, 960px); }
-.carrusel-pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 24px; background: #141416; }
+/* Imágenes y vídeo a la misma altura, uno al lado del otro */
+.medios.con-carrusel { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.medios.con-carrusel .galeria { margin-bottom: 0; }
+.medios.con-carrusel .video { margin-bottom: 0; height: 560px; }
+
+.carrusel-proyecto { display: grid; gap: 20px; width: 100%; }
+.carrusel-pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .carrusel-pista::-webkit-scrollbar { display: none; }
-.carrusel-pista img { flex: 0 0 100%; width: 100%; height: 560px; object-fit: contain; display: block; border-radius: 24px; background: #141416; scroll-snap-align: start; }
+.carrusel-pista img { flex: 0 0 100%; width: 100%; height: 560px; object-fit: contain; display: block; border-radius: 24px; background: transparent; scroll-snap-align: start; }
 .carrusel-controles { display: flex; align-items: center; justify-content: space-between; }
 .carrusel-controles button {
   width: 56px; height: 56px;
