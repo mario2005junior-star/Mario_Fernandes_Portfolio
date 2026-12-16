@@ -62,8 +62,10 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.45;
   color: var(--blanco);
   background: var(--negro);
+  border: 2px solid var(--lima);
+  box-shadow: 6px 6px 0 var(--lima);
   padding: 18px 24px;
-  border-radius: 18px;
+  border-radius: 0;
 }
 .cta {
   position: absolute;
@@ -72,24 +74,27 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   gap: 18px;
-  border: 1px solid #444;
-  border-radius: 999px;
+  border: 2px solid var(--lima);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--lima);
   padding: 10px 10px 10px 28px;
-  font-size: 18px;
+  font-family: 'Silkscreen', monospace;
+  font-size: 16px;
   color: var(--blanco);
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 .cta span {
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  border: 1px solid #444;
+  border-radius: 0;
+  border: 2px solid var(--lima);
   display: grid;
   place-items: center;
   color: var(--lima);
   font-size: 18px;
 }
-.cta:hover { background: var(--negro); border-color: var(--negro); color: var(--blanco); }
+.cta:hover { background: var(--lima); color: var(--negro); box-shadow: 0 0 0 var(--lima); transform: translate(6px, 6px); }
+.cta:hover span { color: var(--negro); border-color: var(--negro); }
 
 /* Nombre: una sola línea a lo ancho */
 .nombre {
@@ -367,14 +372,15 @@ body:not(.bloqueado) .fondo-puntos { display: block; }
   background: var(--negro);
   color: var(--blanco);
   padding: 10px 16px;
-  border-radius: 18px;
+  border: 2px solid var(--lima);
+  border-radius: 0;
   align-self: flex-start;
 }
 .inicio .dato .etiqueta { color: var(--lima); }
 .inicio .dato a { color: var(--blanco); }
 
 /* Menú fijo: visible en todas las partes de la web */
-.menu-links { display: flex; gap: 40px; font-size: 18px; }
+.menu-links { display: flex; gap: 40px; font-family: 'Silkscreen', monospace; font-size: 16px; }
 .menu-links a:hover { color: var(--lima); }
 /* Menú de proyectos en las fichas: más juntos para que quepan */
 .menu-proyectos { gap: 28px; font-size: 16px; }
@@ -430,7 +436,7 @@ body:not(.bloqueado) .menu-fijo { display: flex; }
 
 /* Logo MJF interactivo (canvas p5) */
 .logo-mjf { display: block; width: 72px; height: 72px; }
-.logo-mjf canvas { display: block; cursor: crosshair; border-radius: 18px; }
+.logo-mjf canvas { display: block; cursor: crosshair; border-radius: 0; }
 
 /* Las secciones no quedan tapadas por el menú al llegar a ellas */
 .trabajo, .sobre-mi, .contacto { scroll-margin-top: 120px; }
