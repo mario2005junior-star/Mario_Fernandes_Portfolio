@@ -1,5 +1,5 @@
-// Fondo de puntos interactivo para todo el scroll de Trabajo a Contacto.
-// Los puntos se apartan y se encienden junto al cursor, cambiando de color
+// Fondo de píxeles interactivo para todo el scroll de Trabajo a Contacto.
+// Los píxeles se encienden y crecen junto al cursor, cambiando de color
 // según su posición y el tiempo. Solo aparece cuando el trabajo está desbloqueado.
 (function () {
   const ESPACIO = 40;
@@ -39,27 +39,31 @@
 
       const cx = p.mouseX;
       const cy = p.mouseY;
+      const paleta = [LIMA, BLANCO, GRIS];
       for (let i = 0; i < columnas; i++) {
         for (let j = 0; j < filas; j++) {
-          const x = i * ESPACIO + ESPACIO / 2;
-          const y = j * ESPACIO + ESPACIO / 2;
-          const d = p.dist(x, y, cx, cy);
+          const x = i * ESPACIO;
+          const y = j * ESPACIO;
+          const d = p.dist(x + ESPACIO / 2, y + ESPACIO / 2, cx, cy);
           const cerca = Math.max(0, 1 - d / RADIO);
-          const r = 1.5 + cerca * 5;
 
-          // Color que cambia con el tiempo y con la posición: lima, blanco o gris
+          // Onda que recorre la rejilla: el tamaño respira y el color cambia por pasos
           const onda = (Math.sin(p.frameCount * 0.02 + i * 0.15 + j * 0.1) + 1) / 2;
-          const color = onda < 0.5
-            ? p.lerpColor(p.color(...LIMA), p.color(...BLANCO), onda * 2)
-            : p.lerpColor(p.color(...BLANCO), p.color(...GRIS), (onda - 0.5) * 2);
-          const base = p.color(GRIS[0], GRIS[1], GRIS[2], 60);
-          p.fill(p.lerpColor(base, color, cerca));
+          const fase = (onda + p.frameCount * 0.004 + i * 0.01) % 1;
+          const c = paleta[Math.floor(fase * 3)];
 
-          // Los puntos cercanos al cursor se apartan un poco
-          const empuje = cerca * 12;
-          const dx = d > 0 ? ((x - cx) / d) * empuje : 0;
-          const dy = d > 0 ? ((y - cy) / d) * empuje : 0;
-          p.circle(x + dx, y + dy, r * 2);
+          // Tamaño: respira con la onda y crece a saltos de 2 px junto al cursor
+          const base = 3 + Math.floor(onda * 2) * 2;
+          const lado = Math.min(ESPACIO - 4, base + Math.floor(cerca * 4) * 2);
+
+          // Se empuja en pasos enteros de píxel, para no salirse de la rejilla
+          const paso = cerca > 0.5 ? 4 : 0;
+          const dx = d > 0 && paso ? Math.sign(x + ESPACIO / 2 - cx) * paso : 0;
+          const dy = d > 0 && paso ? Math.sign(y + ESPACIO / 2 - cy) * paso : 0;
+
+          const margen = (ESPACIO - lado) / 2;
+          p.fill(c[0], c[1], c[2], cerca > 0.05 ? 255 : 70);
+          p.rect(x + margen + dx, y + margen + dy, lado, lado);
         }
       }
     };
