@@ -443,7 +443,8 @@ body:not(.bloqueado) .menu-fijo { display: flex; }
 /* Sin el recuadro azul del navegador al pulsar el logo; con teclado sigue viéndose el foco en lima */
 .logo-mjf:focus { outline: none; }
 .logo-mjf:focus-visible { outline: 2px solid var(--lima); outline-offset: 4px; }
-body.en-portada .menu-fijo .logo-mjf { visibility: hidden; }
+/* En la portada no se ve la barra del menú */
+body.en-portada .menu-fijo { display: none; }
 
 /* Las secciones no quedan tapadas por el menú al llegar a ellas */
 .trabajo, .sobre-mi, .contacto { scroll-margin-top: 120px; }
