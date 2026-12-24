@@ -440,6 +440,10 @@ body:not(.bloqueado) .menu-fijo { display: flex; }
 /* Logo MJF interactivo (canvas p5) */
 .logo-mjf { display: block; width: 72px; height: 72px; }
 .logo-mjf canvas { display: block; cursor: crosshair; border-radius: 0; }
+/* Sin el recuadro azul del navegador al pulsar el logo; con teclado sigue viéndose el foco en lima */
+.logo-mjf:focus { outline: none; }
+.logo-mjf:focus-visible { outline: 2px solid var(--lima); outline-offset: 4px; }
+body.en-portada .menu-fijo .logo-mjf { visibility: hidden; }
 
 /* Las secciones no quedan tapadas por el menú al llegar a ellas */
 .trabajo, .sobre-mi, .contacto { scroll-margin-top: 120px; }

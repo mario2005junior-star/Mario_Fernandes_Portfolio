@@ -60,6 +60,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
   window.addEventListener('scroll', marcarSeccionActual, { passive: true });
+  // En la portada no se muestra el logo del menú (ya estás en el inicio)
+  const marcarPortada = () => {
+    const inicio = document.getElementById('inicio');
+    const enPortada = inicio && !inicio.classList.contains('oculto') && window.scrollY < window.innerHeight * 0.5;
+    document.body.classList.toggle('en-portada', !!enPortada);
+  };
+  window.addEventListener('scroll', marcarPortada, { passive: true });
+  marcarPortada();
   marcarSeccionActual();
 
   // Menú fijo: lleva a cada parte de la web sin volver a la portada
