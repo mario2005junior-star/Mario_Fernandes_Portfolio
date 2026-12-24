@@ -68,6 +68,9 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       const id = enlace.dataset.ir;
       if (id === 'inicio') {
+        // El logo vuelve a mostrar la portada, que se oculta al desbloquear
+        const inicio = document.getElementById('inicio');
+        inicio?.classList.remove('oculto', 'saliendo');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
